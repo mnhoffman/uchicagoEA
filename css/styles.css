@@ -1212,3 +1212,30 @@ body.ed {
 .ed-glance--light > div { border-top: 2px solid var(--ink); padding-top: 0.9rem; }
 .ed-glance--light .ed-glance__label { color: var(--accent); }
 .ed-glance--light .ed-glance__value { color: var(--ink); }
+
+/* Reading & Writing */
+.rw-sec__title { font-size: clamp(1.6rem, 3vw, 2.1rem); margin: 0 0 1.4rem; }
+.rw-sec + .rw-sec { padding-top: 1rem; }
+.rw-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
+  gap: clamp(1.1rem, 2.2vw, 1.6rem);
+  align-items: start;
+}
+.rw-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 8px 30px hsla(200, 30%, 14%, 0.08);
+  min-width: 0;
+}
+.rw-card__media { display: block; aspect-ratio: 1.91 / 1; background: hsl(39, 30%, 92%); }
+.rw-card__media img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.rw-card__body { padding: 1.3rem 1.4rem 1.4rem; }
+.ed .rw-card__title { font-size: 1.22rem; line-height: 1.3; margin: 0 0 0.35rem; overflow-wrap: anywhere; }
+.rw-card__title a { color: var(--ink); text-decoration: none; }
+.rw-card__title a:hover { color: var(--accent); }
+.rw-card__site { font-size: 0.76rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--accent); margin: 0 0 0.8rem; }
+.rw-card__caption { font-size: 0.97rem; color: var(--ink-soft); margin: 0 0 0.9rem; overflow-wrap: anywhere; }
+.rw-card__by { font-size: 0.85rem; color: var(--ink-soft); opacity: 0.85; margin: 0; }
+.rw-empty { color: var(--ink-soft); font-style: italic; margin: 0; }
