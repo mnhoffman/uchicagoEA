@@ -1,0 +1,26 @@
+# Slack app for the Reading & Writing page. Create it at
+# https://api.slack.com/apps -> Create New App -> From a manifest, paste this,
+# install it to the workspace, then copy the "Bot User OAuth Token" (xoxb-...)
+# straight into the GitHub secret SLACK_BOT_TOKEN. Never paste it anywhere else.
+#
+# Read-only: it can read public channels it has been invited to, names, and
+# reactions. It cannot post, and it receives no events.
+display_information:
+  name: UChicago EA website
+  description: Copies posts from #stuff-you-read and #stuff-you-wrote to uchicagoea.org/reading-writing/
+  background_color: "#0e7c90"
+features:
+  bot_user:
+    display_name: UChicago EA website
+    always_online: false
+oauth_config:
+  scopes:
+    bot:
+      - channels:history
+      - channels:read
+      - users:read
+      - reactions:read
+settings:
+  org_deploy_enabled: false
+  socket_mode_enabled: false
+  token_rotation_enabled: false
