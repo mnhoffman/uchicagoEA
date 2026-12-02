@@ -37,7 +37,7 @@ hand-written HTML + one shared stylesheet, hosted free on GitHub Pages.
   titles, sweep at the home footer. Inline SVG per page.
 - One stylesheet: `css/styles.css`, referenced as `styles.css?v=N`.
   **Bump the version query on every page whenever CSS changes** (cache
-  busting; currently v=9).
+  busting; currently v=10).
 - Conventions: no em dashes anywhere; buttons are rounded squares
   (10px); "navy band" sections are `class="sec theme-bright"
   style="background:hsl(199, 55%, 17%)"` (theme-bright supplies white

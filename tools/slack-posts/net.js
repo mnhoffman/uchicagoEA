@@ -43,7 +43,11 @@ async function history(token, channelId, oldestTs, fetchImpl, sleep) {
 async function usersInfo(token, ids, fetchImpl, sleep) {
   const users = {};
   for (const id of new Set(ids.filter(Boolean))) {
-    users[id] = (await slack('users.info', { user: id }, token, fetchImpl, sleep)).user;
+    try {
+      users[id] = (await slack('users.info', { user: id }, token, fetchImpl, sleep)).user;
+    } catch (e) {
+      if (!/: (user_not_found|user_not_visible)$/.test(e.message)) throw e;   // say, an external mention: no name
+    }
   }
   return users;
 }
@@ -55,18 +59,20 @@ function isGoogleDocUrl(url) {
 /**
  * Would a logged-out visitor see this doc? Follows up to 5 redirects by hand.
  * Not public: a hop to accounts.google.com, too many hops, or a final 4xx.
- * Throws on 5xx or a network error (unknown is not the same as private).
+ * Throws on 5xx, 429, a hop to google.com/sorry, or a network error (unknown is not the same as private).
  */
 async function isPublicGoogleDoc(url, fetchImpl) {
   let current = url;
   for (let hop = 0; hop <= 5; hop++) {
-    if (new URL(current).hostname.toLowerCase() === 'accounts.google.com') return false;
+    const u = new URL(current);
+    if (u.hostname.toLowerCase() === 'accounts.google.com') return false;
+    if (/(^|\.)google\.com$/i.test(u.hostname) && u.pathname.startsWith('/sorry')) throw new Error('Google Doc check failed: rate limited (google.com/sorry) for ' + url);
     const res = await fetchImpl(current, { redirect: 'manual' });
     if (res.status >= 300 && res.status < 400 && res.headers.get('Location')) {
       current = new URL(res.headers.get('Location'), current).toString();
       continue;
     }
-    if (res.status >= 500) throw new Error('Google Doc check failed: HTTP ' + res.status + ' for ' + url);
+    if (res.status >= 500 || res.status === 429) throw new Error('Google Doc check failed: HTTP ' + res.status + ' for ' + url);
     return res.status === 200;
   }
   return false;

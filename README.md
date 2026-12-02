@@ -118,6 +118,11 @@ fills itself from the Slack channels **#stuff-you-read** and
   redrawn every run. The heading and intro around them are fine to edit.
 - **Pausing it.** GitHub > Actions > "Reading & Writing sync" > ⋯ >
   Disable workflow.
+- **If GitHub emails that the workflow was disabled.** GitHub switches
+  off scheduled workflows in public repos after 60 days with no activity.
+  The job re-enables itself once a day to prevent that; if the email
+  comes anyway, open Actions > "Reading & Writing sync" and click
+  "Enable workflow".
 - **Rotating the token.** In the Slack app's settings (api.slack.com/apps
   > UChicago EA website > OAuth & Permissions), reinstall or revoke to get
   a new Bot User OAuth Token, then paste it into GitHub > Settings >

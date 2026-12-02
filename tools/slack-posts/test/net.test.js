@@ -96,6 +96,20 @@ test('Google Doc: 200 without a redirect to accounts.google.com is public; a red
   await assert.rejects(isPublicGoogleDoc(DOC, fakeFetch([() => { throw new TypeError('fetch failed'); }])), /fetch failed/);
 });
 
+test('review: Google rate limiting (429, or a hop to google.com/sorry) is unknown, not private: throws', async () => {
+  const DOC = 'https://docs.google.com/document/d/abc/edit';
+  await assert.rejects(isPublicGoogleDoc(DOC, fakeFetch([new Response('', { status: 429 })])), /429/);
+  await assert.rejects(isPublicGoogleDoc(DOC, fakeFetch([
+    new Response('', { status: 302, headers: { Location: 'https://www.google.com/sorry/index?continue=x' } }),
+    new Response('', { status: 429 })])), /rate limit|sorry|429/i);
+});
+
+test('review: usersInfo skips users Slack cannot find (say, an external mention) instead of failing the run', async () => {
+  const f = fakeFetch([json({ ok: false, error: 'user_not_found' }), json({ ok: true, user: { id: 'U2', profile: { first_name: 'B' } } })]);
+  const users = await usersInfo('t', ['UX', 'U2'], f, noSleep);
+  assert.deepStrictEqual(Object.keys(users), ['U2']);
+});
+
 test('isGoogleDocUrl matches docs.google.com and drive.google.com only', () => {
   assert.strictEqual(isGoogleDocUrl('https://docs.google.com/document/d/abc/edit'), true);
   assert.strictEqual(isGoogleDocUrl('https://drive.google.com/file/d/abc/view'), true);

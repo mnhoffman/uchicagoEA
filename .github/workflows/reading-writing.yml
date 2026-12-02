@@ -14,6 +14,7 @@ on:
 
 permissions:
   contents: write
+  actions: write   # only for the keepalive step below
 
 concurrency:
   group: reading-writing
@@ -31,6 +32,19 @@ jobs:
       - uses: actions/setup-node@v5
         with:
           node-version: 24
+
+      # GitHub switches off scheduled workflows in public repos after 60 days
+      # with no repository activity (a quiet summer). Once a day, re-enable
+      # this workflow through the API so the schedule stays on.
+      - name: Keep the hourly schedule switched on
+        if: github.event_name == 'schedule'
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if [ "$(date -u +%H)" = "00" ]; then
+            gh api -X PUT "repos/${{ github.repository }}/actions/workflows/reading-writing.yml/enable"
+          fi
 
       - name: Tests
         run: node --test tools/slack-posts/test/*.test.js

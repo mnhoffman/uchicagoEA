@@ -305,9 +305,11 @@ Needs Madeleine as Slack admin and GitHub repo owner. Do each step with her, and
 - [ ] **Step 4: Update the channel descriptions and post the announcement.** Description: "From <date>, posts here appear on uchicagoea.org/reading-writing/ after a day. React with 🔒 to keep one off the website."
 - [ ] **Step 5: Merge `reading-writing-page` into `main` and push.**
   - Wait about 1 minute for Pages to deploy.
-  - Fetch the live page with `?nc=<timestamp>` and grep for `What we're <em>reading</em>`. Also grep the nav for `reading-writing/` on 2 pages. Per `CLAUDE.md`, an HTTP 200 alone does not prove anything.
+  - Fetch the live page with `?nc=<timestamp>` and grep for `<em>reading</em> and <em>writing</em>`. Also grep the nav for `reading-writing/` on 2 pages. Per `CLAUDE.md`, an HTTP 200 alone does not prove anything.
+- [ ] **Step 5b: Make `main` the default branch.** GitHub only runs scheduled workflows, and only shows the "Run workflow" button, for workflows on the default branch, which is still the legacy `clone-uchicagoea-website`. In repo Settings > General > Default branch, switch to `main`. Expected: Actions lists "Reading & Writing sync" with a "Run workflow" button.
 - [ ] **Step 6: First real run.**
   - Start the workflow with "Run workflow" in Actions. Expected: it succeeds, with no commit, since nothing is 24 hours old yet.
   - After a test post is a day old, the next hourly run commits it. Confirm that run also started a "pages build and deployment", then fetch the live page and find the post.
   - If pushes from the job do not start a Pages deploy, add a final step that calls `POST /repos/{owner}/{repo}/pages/builds` with the job's token, adding `pages: write` to the permissions. Then confirm again.
 - [ ] **Step 7: Check the 🔒.** Add 🔒 to the test post. Expected: the next run removes it from the page and the archive.
+- [ ] **Step 8: Check real message shapes.** In the first real run's log, look for Slack 429s, and compare a few real posts on the page against Slack (a link posted with an upload, a hyperlinked phrase, a URL with `&`).

@@ -89,3 +89,31 @@ test('isHidden: any lock reaction', () => {
   assert.strictEqual(isHidden({ reactions: [{ name: 'heart', count: 2 }] }), false);
   assert.strictEqual(isHidden({}), false);
 });
+
+test('review: Slack escapes & < > inside link URLs and preview fields; they are decoded', () => {
+  const p = toPost({ ts: '1765000000.1', user: 'U1', text: 'watch from 10s <https://www.youtube.com/watch?v=abc&amp;t=10s>',
+    attachments: [{ from_url: 'https://www.youtube.com/watch?v=abc&t=10s', title: 'Tom &amp; Jerry &lt;3', service_name: 'You &amp; Tube', text: 'a &gt; b', thumb_url: 'https://i.ytimg.com/x.jpg' }] }, 'read', USERS, OPTS);
+  assert.strictEqual(p.link.url, 'https://www.youtube.com/watch?v=abc&t=10s');
+  assert.deepStrictEqual([p.link.title, p.link.site, p.link.description, p.link.image], ['Tom & Jerry <3', 'You & Tube', 'a > b', 'https://i.ytimg.com/x.jpg']);
+});
+
+test('review: captions keep hyperlinked words, drop Slack formatting and emoji codes', () => {
+  assert.strictEqual(cleanCaption('Loved <https://a.org/x|this essay by Parfit> and <https://b.org/y|the reply> :fire:', USERS, 'https://a.org/x'),
+    'Loved this essay by Parfit and the reply');
+  assert.strictEqual(cleanCaption('*Must read*: <https://a.org/x>', USERS, 'https://a.org/x'), 'Must read:');
+  assert.strictEqual(cleanCaption('_so_ good, ~bad~ `code` see <https://a.org/x|a.org/x> :+1::skin-tone-2:', USERS, ''), 'so good, bad code see');
+  assert.strictEqual(cleanCaption('&gt; quoted line\nmine: at 10:30:45 snake_case_name stays', USERS, ''), 'quoted line\nmine: at 10:30:45 snake_case_name stays');
+  assert.strictEqual(cleanCaption('2*3*4 = 24 &lt;3', USERS, ''), '2*3*4 = 24 <3');
+});
+
+test('review: a name that is an email address never becomes a byline or a mention', () => {
+  assert.strictEqual(byline({ real_name: 'alice.cai@uchicago.edu', profile: {} }), 'A member');
+  assert.strictEqual(byline({ profile: { first_name: 'a@b.org', last_name: 'X' } }), 'A member');
+  assert.strictEqual(cleanCaption('hi <@U9>', { U9: { real_name: 'z@uchicago.edu', profile: {} } }, ''), 'hi');
+});
+
+test('review: a link posted together with an upload (subtype file_share) still counts', () => {
+  const p = toPost({ ts: '1765000000.1', user: 'U1', subtype: 'file_share', text: 'see <https://example.org/a>', files: [{ name: 'x.pdf' }] }, 'read', USERS, OPTS);
+  assert.strictEqual(p.link.url, 'https://example.org/a');
+  assert.strictEqual(toPost({ ts: '1765000000.1', user: 'U1', subtype: 'file_share', text: '', files: [{}] }, 'wrote', USERS, OPTS), null);
+});
