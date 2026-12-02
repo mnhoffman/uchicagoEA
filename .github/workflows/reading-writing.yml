@@ -1,0 +1,64 @@
+# Reading & Writing page: copy new posts from #stuff-you-read and
+# #stuff-you-wrote onto uchicagoea.org/reading-writing/ every hour.
+# See README.md, "Reading & Writing page (from Slack)".
+#
+# Scheduled runs only happen from the repo's DEFAULT branch, so the default
+# branch must be `main` for the hourly run to fire.
+
+name: Reading & Writing sync
+
+on:
+  schedule:
+    - cron: "23 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: reading-writing
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          ref: main
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+
+      - name: Tests
+        run: node --test tools/slack-posts/test/*.test.js
+
+      - name: Sync from Slack and publish
+        env:
+          SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+        run: |
+          if [ -z "$SLACK_BOT_TOKEN" ]; then
+            echo "::notice::SLACK_BOT_TOKEN not set; skipping"
+            exit 0
+          fi
+          node tools/slack-posts/sync.js
+          if [ -z "$(git status --porcelain -- assets/data/reading-writing.json reading-writing/index.html)" ]; then
+            echo "Nothing to publish."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add assets/data/reading-writing.json reading-writing/index.html
+          git commit -m "Reading & Writing: sync from Slack (automated)"
+          for attempt in 1 2; do
+            if git pull --rebase origin main && git push origin HEAD:main; then
+              exit 0
+            fi
+            echo "Push failed (attempt $attempt); retrying."
+            git rebase --abort 2>/dev/null || true
+            sleep 10
+          done
+          echo "::error::Could not push the sync commit; the next hourly run will try again."
+          exit 1

@@ -47,7 +47,8 @@ hand-written HTML + one shared stylesheet, hosted free on GitHub Pages.
   title/metas/canonical/active-states. Checklist: add the link to BOTH
   the header `ed-nav` dropdown AND the mobile `sidebar` on **every**
   page (2 occurrences each), plus `sitemap.xml`.
-- Nav: Home · About Us (Our People, The Broader Movement, Contact) ·
+- Nav: Home · About Us (Our People, The Broader Movement, Reading &
+  Writing, Contact) ·
   Programs (Intro Fellowship, Reading Groups, Midwest EA Retreat,
   Impact Fund, Collaborations) · Events · header button. Collaborations
   (/collaborations/) hubs Catalyst, Retreats & Conferences, EA Journal.
@@ -92,6 +93,14 @@ hand-written HTML + one shared stylesheet, hosted free on GitHub Pages.
 - Local preview: `.claude/launch.json` in the PARENT folder defines
   "site-preview" (python http.server, port 8124, serving this repo).
   Playwright `browser_run_code_unsafe` + screenshots for visual checks.
+
+## Reading & Writing page (/reading-writing/)
+
+- Auto-filled hourly from Slack #stuff-you-read / #stuff-you-wrote by
+  `.github/workflows/reading-writing.yml` + `tools/slack-posts/`. How it
+  works, hiding, manual removal, token: README "Reading & Writing page
+  (from Slack)". Cards between the `<!-- slack:... -->` markers are
+  generated; never hand-edit them.
 
 ## Context
 
