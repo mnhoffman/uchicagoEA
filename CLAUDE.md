@@ -7,9 +7,9 @@ hand-written HTML + one shared stylesheet, hosted free on GitHub Pages.
 
 - Repo: github.com/mnhoffman/uchicagoEA. **Pages deploys from `main`** —
   commit on `main`, `git push origin main`, live in ~1 minute.
-- `clone-uchicagoea-website` is a legacy branch (old default). Ignore it.
-  If GitHub still shows it as default, switching the default to `main` in
-  repo settings is a long-standing TODO.
+- `main` has been the default branch since 2026-12-02 (needed for the
+  hourly Reading & Writing job). `clone-uchicagoea-website` is a legacy
+  branch (old default). Ignore it.
 - The Pages "deploy" step occasionally fails transiently (build succeeds,
   deploy fails; owner gets an email). Fix: `git commit --allow-empty` and
   push again; may take 2-3 tries.

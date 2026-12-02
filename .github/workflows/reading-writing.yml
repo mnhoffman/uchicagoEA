@@ -3,7 +3,9 @@
 # See README.md, "Reading & Writing page (from Slack)".
 #
 # Scheduled runs only happen from the repo's DEFAULT branch, so the default
-# branch must be `main` for the hourly run to fire.
+# branch must be `main` for the hourly run to fire (it is, since 2026-12-02).
+# GitHub registers the schedule when this file is pushed to the default
+# branch; if hourly runs stop appearing, push a change to this file.
 
 name: Reading & Writing sync
 
