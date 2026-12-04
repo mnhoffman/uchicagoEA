@@ -1,21 +1,6 @@
 {
   "posts": [
     {
-      "id": "wrote:1796230963.416219",
-      "channel": "wrote",
-      "ts": "1796230963.416219",
-      "date": "2026-12-02",
-      "byline": "Madeleine H.",
-      "caption": "New: what we share here now shows up on our website, at\n• Anything posted here from today on goes up after 24 hours. Links show with their preview, your own words become the caption, and the byline is your first name and last initial.\n• To keep a post off the site, anyone can react with. In the first day it never goes up. After that it comes down within the hour, though an old copy can stay in the website’s history.\n• Thread replies, uploaded files, and Google Docs that aren’t shared publicly never go up.\n• A text-only post counts too if it’s at least 40 words.\nexcited to read all your writing!",
-      "link": {
-        "url": "http://uchicagoea.org/reading-writing/",
-        "title": "uchicagoea.org",
-        "site": "uchicagoea.org",
-        "description": "",
-        "image": ""
-      }
-    },
-    {
       "id": "read:1796230801.964869",
       "channel": "read",
       "ts": "1796230801.964869",
@@ -28,21 +13,6 @@
         "site": "newsletter.samepagemanagement.org",
         "description": "This is one of two posts in which I make the case that many people should try to build their capacity to do more stuff.",
         "image": "https://substackcdn.com/image/fetch/$s_!Cbxu!,w_1200,h_675,c_fill,f_jpg,q_auto:good,fl_progressive:steep,g_auto/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F634b0234-c52e-4007-a086-3ae1ac3b6d31_1200x630.png"
-      }
-    },
-    {
-      "id": "read:1796230595.012559",
-      "channel": "read",
-      "ts": "1796230595.012559",
-      "date": "2026-12-02",
-      "byline": "Madeleine H.",
-      "caption": "New: what we share here now shows up on our website, at\n• Anything posted here from today on goes up after 24 hours. Links show with their preview, your own words become the caption, and the byline is your first name and last initial.\n• To keep a post off the site, anyone can react with. In the first day it never goes up. After that it comes down within the hour, though an old copy can stay in the website’s history.\n• Thread replies, uploaded files, and Google Docs that aren’t shared publicly never go up\nhappy reading!",
-      "link": {
-        "url": "http://uchicagoea.org/reading-writing/",
-        "title": "uchicagoea.org",
-        "site": "uchicagoea.org",
-        "description": "",
-        "image": ""
       }
     }
   ]
